@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'apetit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white font-sans relative">
+
+  <!-- Background Animation -->
+  <div class="absolute inset-0 overflow-hidden -z-10">
+    <div class="dust"></div>
+    <div class="particles"></div>
+  </div>
+
+  <!-- Logo -->
+  <header class="flex justify-center py-8">
+    <img src="xy/wiwi.png" alt="L'apetit Logo" class="w-64 h-auto">
+  </header>
+
+  <!-- Pastry Section -->
+  <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-8 py-12">
+    <div class="text-center">
+      <img src="images/vanilla-tart.jpg" alt="Round Vanilla Tart Set" class="rounded-xl shadow-lg mx-auto">
+      <h2 class="mt-4 text-xl font-semibold">Round Vanilla Tart Set</h2>
+    </div>
+    <div class="text-center">
+      <img src="images/chocolate-crown-tart.jpg" alt="Chocolate Crown Cone Tart" class="rounded-xl shadow-lg mx-auto">
+      <h2 class="mt-4 text-xl font-semibold">Chocolate Crown Cone Tart</h2>
+    </div>
+    <div class="text-center">
+      <img src="images/strawberry-jewel-tart.jpg" alt="Strawberry Jewel Tart" class="rounded-xl shadow-lg mx-auto">
+      <h2 class="mt-4 text-xl font-semibold">Strawberry Jewel Tart</h2>
+    </div>
+    <div class="text-center">
+      <img src="images/pistachio-mini-tart.jpg" alt="Pistachio Mini Tarts" class="rounded-xl shadow-lg mx-auto">
+      <h2 class="mt-4 text-xl font-semibold">Pistachio Mini Tarts</h2>
+    </div>
+  </main>
+
+  <!-- About Us Section -->
+  <section class="px-8 py-16 bg-white text-black text-center">
+    <div class="max-w-3xl mx-auto">
+      <!-- Chef Image -->
+      <img src="images/chef.jpg" alt="Our Chef" class="w-40 h-40 rounded-full mx-auto shadow-lg mb-6">
+
+      <!-- Title -->
+      <h2 class="text-3xl font-bold mb-4">About L'apetit</h2>
+
+      <!-- Story -->
+      <p class="text-lg leading-relaxed">
+        At <span class="font-semibold">L'apetit</span>,............................................................
+      </p>
+    </div>
+  </section>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="xy/RAMAZAN ÇELİK -ÇİFTETELLİ BOLULUYUM BOLULU.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Music Control Button -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <button id="music-btn" class="px-4 py-2 bg-white text-black rounded-lg shadow-lg hover:bg-gray-200 transition">
+      🎵 Play Music
+    </button>
+  </div>
+
+  <script>
+    const music = document.getElementById("bg-music");
+    const btn = document.getElementById("music-btn");
+    let playing = false;
+
+    btn.addEventListener("click", () => {
+      if (!playing) {
+        music.play();
+        btn.textContent = "⏸ Pause Music";
+      } else {
+        music.pause();
+        btn.textContent = "🎵 Play Music";
+      }
+      playing = !playing;
+    });
+  </script>
+
+  <!-- Background Sugar/Flour Dust Animation CSS -->
+  <style>
+    .dust, .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .dust {
+      background: transparent url("https://www.transparenttextures.com/patterns/noisy.png") repeat;
+      background-size: 300px 300px;
+      opacity: 0.1;
+      animation: moveDust 180s linear infinite;
+    }
+
+    .particles {
+      background: radial-gradient(white, transparent) repeat;
+      background-size: 4px 4px;
+      opacity: 0.2;
+      animation: moveParticles 120s linear infinite;
+    }
+
+    @keyframes moveDust {
+      from {transform: translateX(0);}
+      to {transform: translateX(-800px);}
+    }
+
+    @keyframes moveParticles {
+      from {transform: translateY(0);}
+      to {transform: translateY(-800px);}
+    }
+  </style>
+</body>
+</html>
